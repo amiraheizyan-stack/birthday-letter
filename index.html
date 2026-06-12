@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise 🎂</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { font-family: 'Fredoka', sans-serif; }
+    .handwriting { font-family: 'Patrick Hand', cursive; }
+
+    @keyframes bounce-car {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    @keyframes wheel-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes float-envelope {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    @keyframes confetti-fall {
+      0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(800px) rotate(720deg); opacity: 0; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    @keyframes pop-in {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes typewriter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .car-bounce { animation: bounce-car 2s ease-in-out infinite; }
+    .wheel-spin { animation: wheel-spin 1s linear infinite; }
+    .envelope-float { animation: float-envelope 3s ease-in-out infinite; }
+    .envelope-float-delay { animation: float-envelope 3s ease-in-out 0.5s infinite; }
+    .shake { animation: shake 0.5s ease-in-out; }
+    .pop-in { animation: pop-in 0.5s ease-out forwards; }
+
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -20px;
+      animation: confetti-fall 3s linear forwards;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 8px 8px 30px 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transform: rotate(var(--rotate, 0deg));
+      transition: transform 0.3s;
+    }
+    .polaroid:hover { transform: rotate(0deg) scale(1.05); }
+
+    .road-stripe {
+      background: repeating-linear-gradient(90deg, #fbbf24 0px, #fbbf24 30px, transparent 30px, transparent 60px);
+      height: 4px;
+    }
+
+    .letter-content p {
+      animation: typewriter 0.5s ease-out forwards;
+      opacity: 0;
+    }
+  </style>
+ </head>
+ <body class="h-full overflow-auto bg-slate-900">
+  <!-- PAGE 1: Password Lock -->
+  <div id="page1" class="h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-red-900 via-red-800 to-yellow-600 relative overflow-hidden">
+   <div class="absolute inset-0 opacity-20">
+    <div class="absolute top-10 left-10 text-6xl">🏁</div>
+    <div class="absolute top-20 right-16 text-4xl">⚡</div>
+    <div class="absolute bottom-20 left-20 text-5xl">🏎️</div>
+    <div class="absolute bottom-10 right-10 text-4xl">💨</div>
+   </div>
+   <div class="relative z-10 bg-red-600/20 backdrop-blur-md rounded-3xl p-8 max-w-sm w-full text-center border-4 border-yellow-400 shadow-2xl">
+    <div class="text-6xl mb-4">🔐</div>
+    <h1 class="text-3xl font-bold text-yellow-300 mb-2 drop-shadow-lg">SECRET RACE</h1>
+    <p class="text-yellow-100 mb-6 text-sm font-semibold">Enter the password to unlock the surprise!</p>
+    <div class="relative">
+     <input id="passwordInput" type="password" maxlength="6" placeholder="••••••" class="w-full text-center text-2xl tracking-[0.5em] bg-yellow-300/10 border-4 border-yellow-400 rounded-xl py-3 px-4 text-yellow-300 placeholder-yellow-200/50 focus:outline-none focus:border-yellow-300 transition-all font-bold" onkeydown="if(event.key==='Enter')checkPassword()">
+     <div id="errorMsg" class="text-red-300 text-sm mt-3 hidden font-bold">❌ WRONG PASSWORD! TRY AGAIN</div>
+    </div>
+    <button onclick="checkPassword()" class="mt-5 w-full bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-red-900 font-bold py-3 rounded-xl transition-all transform hover:scale-105 active:scale-95 shadow-lg text-lg">🏁 UNLOCK RACE 🏁</button>
+   </div>
+  </div>
+
+  <!-- PAGE 2: Tap the Car -->
+  <div id="page2" class="h-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-orange-300 via-orange-200 to-yellow-300 relative overflow-hidden hidden">
+   <div class="absolute inset-0 opacity-5">
+    <svg width="100%" height="100%">
+     <defs>
+      <pattern id="checkered" x="20" y="20" width="40" height="40" patternUnits="userSpaceOnUse">
+       <rect x="0" y="0" width="20" height="20" fill="#000" />
+       <rect x="20" y="20" width="20" height="20" fill="#000" />
+      </pattern>
+     </defs>
+     <rect width="100%" height="100%" fill="url(#checkered)" />
+    </svg>
+   </div>
+   <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-gray-600 to-gray-800">
+    <div class="road-stripe absolute top-1/2 left-0 right-0 -translate-y-1/2"></div>
+   </div>
+   <div class="absolute top-8 left-8 text-5xl opacity-70">🏁</div>
+   <div class="absolute top-16 right-12 text-4xl opacity-60">⚡</div>
+   <div class="absolute top-6 left-1/2 text-3xl opacity-50">💨</div>
+   <h2 class="text-3xl font-black text-red-700 mb-2 drop-shadow-lg relative z-10 uppercase">TAP THE RACE CAR! 🏎️</h2>
+   <p class="text-yellow-700 text-sm mb-8 drop-shadow font-bold relative z-10">LET'S GO! SOMETHING SPECIAL AWAITS...</p>
+   
+   <div id="carContainer" class="car-bounce cursor-pointer relative z-10 select-none" onclick="tapCar()">
+    <svg width="220" height="110" viewBox="0 0 220 110">
+     <defs>
+      <linearGradient id="carGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+       <stop offset="0%" style="stop-color:#dc2626;stop-opacity:1" />
+       <stop offset="100%" style="stop-color:#b91c1c;stop-opacity:1" />
+      </linearGradient>
+      <linearGradient id="windowGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+       <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+       <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+      </linearGradient>
+     </defs>
+     <rect x="35" y="45" width="150" height="38" rx="8" fill="url(#carGradient)" />
+     <path d="M35 45 L50 25 L100 18 L150 25 L185 45" fill="url(#carGradient)" />
+     <path d="M55 25 L95 20 L145 25 L140 45 L60 45" fill="url(#windowGradient)" opacity="0.85" />
+     <rect x="105" y="30" width="25" height="18" rx="3" fill="url(#windowGradient)" opacity="0.8" />
+     <text x="110" y="65" text-anchor="middle" fill="#fbbf24" font-size="20" font-weight="bold" font-family="Arial">95</text>
+     <rect x="45" y="45" width="8" height="38" fill="#fbbf24" opacity="0.9" />
+     <rect x="167" y="45" width="8" height="38" fill="#fbbf24" opacity="0.9" />
+     <rect x="30" y="48" width="8" height="12" fill="#1f2937" rx="2" />
+     <rect x="182" y="48" width="8" height="12" fill="#1f2937" rx="2" />
+     <circle cx="40" cy="52" r="4" fill="#fbbf24" />
+     <circle cx="178" cy="52" r="4" fill="#fbbf24" />
+     <rect x="125" y="50" width="15" height="4" fill="#fbbf24" opacity="0.6" rx="2" />
+     <g class="wheel-spin" style="transform-origin: 65px 85px">
+      <circle cx="65" cy="85" r="16" fill="#1e293b" />
+      <circle cx="65" cy="85" r="10" fill="#64748b" />
+      <circle cx="65" cy="85" r="5" fill="#fbbf24" />
+      <line x1="65" y1="70" x2="65" y2="75" stroke="#fbbf24" stroke-width="2" />
+      <line x1="65" y1="95" x2="65" y2="100" stroke="#fbbf24" stroke-width="2" />
+      <line x1="50" y1="85" x2="55" y2="85" stroke="#fbbf24" stroke-width="2" />
+      <line x1="75" y1="85" x2="80" y2="85" stroke="#fbbf24" stroke-width="2" />
+     </g>
+     <g class="wheel-spin" style="transform-origin: 155px 85px">
+      <circle cx="155" cy="85" r="16" fill="#1e293b" />
+      <circle cx="155" cy="85" r="10" fill="#64748b" />
+      <circle cx="155" cy="85" r="5" fill="#fbbf24" />
+      <line x1="155" y1="70" x2="155" y2="75" stroke="#fbbf24" stroke-width="2" />
+      <line x1="155" y1="95" x2="155" y2="100" stroke="#fbbf24" stroke-width="2" />
+      <line x1="140" y1="85" x2="145" y2="85" stroke="#fbbf24" stroke-width="2" />
+      <line x1="165" y1="85" x2="170" y2="85" stroke="#fbbf24" stroke-width="2" />
+     </g>
+     <text x="25" y="75" font-size="16">⚡</text>
+    </svg>
+   </div>
+
+   <div id="envelopes" class="flex gap-6 mt-8 relative z-10 hidden">
+    <div class="envelope-float cursor-pointer bg-gradient-to-br from-red-400 to-red-600 rounded-2xl p-5 shadow-xl text-center transform hover:scale-110 transition-transform border-4 border-yellow-400" onclick="goToPage('page3')">
+     <div class="text-5xl mb-2">💌</div>
+     <p class="text-sm font-bold text-white drop-shadow">Our Memories</p>
+    </div>
+    <div class="envelope-float-delay cursor-pointer bg-gradient-to-br from-red-400 to-red-600 rounded-2xl p-5 shadow-xl text-center transform hover:scale-110 transition-transform border-4 border-yellow-400" onclick="goToPage('page4')">
+     <div class="text-5xl mb-2">💌</div>
+     <p class="text-sm font-bold text-white drop-shadow">Special Letter</p>
+    </div>
+   </div>
+  </div>
+
+  <!-- PAGE 3: Our Memories -->
+  <div id="page3" class="h-full flex flex-col items-center p-6 bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 overflow-auto hidden">
+   <h2 class="text-3xl font-bold text-amber-800 mb-2 mt-4">📸 Our Memories</h2>
+   <p class="text-amber-600 text-sm mb-6">Tap 📷 to upload photos & write memories below!</p>
+   <div class="grid grid-cols-2 gap-4 max-w-lg w-full mb-8 relative z-10">
+    <div class="polaroid" style="--rotate: -3deg">
+     <div class="relative w-full aspect-square bg-white rounded flex items-center justify-center overflow-hidden cursor-pointer border-4 border-yellow-400 shadow-lg" onclick="this.querySelector('input').click()">
+      <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(this, 0)">
+      <img id="photo0" src="" class="absolute inset-0 w-full h-full object-cover hidden">
+      <span class="text-4xl" id="icon0">📷</span>
+     </div>
+     <input type="text" placeholder="Write a memory..." class="handwriting w-full mt-2 text-sm text-center bg-transparent border-b-2 border-yellow-400 outline-none text-white placeholder-yellow-100/70 font-semibold" id="mem0">
+    </div>
+    <div class="polaroid" style="--rotate: 2deg">
+     <div class="relative w-full aspect-square bg-white rounded flex items-center justify-center overflow-hidden cursor-pointer border-4 border-yellow-400 shadow-lg" onclick="this.querySelector('input').click()">
+      <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(this, 1)">
+      <img id="photo1" src="" class="absolute inset-0 w-full h-full object-cover hidden">
+      <span class="text-4xl" id="icon1">📷</span>
+     </div>
+     <input type="text" placeholder="Write a memory..." class="handwriting w-full mt-2 text-sm text-center bg-transparent border-b-2 border-yellow-400 outline-none text-white placeholder-yellow-100/70 font-semibold" id="mem1">
+    </div>
+    <div class="polaroid" style="--rotate: -1deg">
+     <div class="relative w-full aspect-square bg-white rounded flex items-center justify-center overflow-hidden cursor-pointer border-4 border-yellow-400 shadow-lg" onclick="this.querySelector('input').click()">
+      <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(this, 2)">
+      <img id="photo2" src="" class="absolute inset-0 w-full h-full object-cover hidden">
+      <span class="text-4xl" id="icon2">📷</span>
+     </div>
+     <input type="text" placeholder="Write a memory..." class="handwriting w-full mt-2 text-sm text-center bg-transparent border-b-2 border-yellow-400 outline-none text-white placeholder-yellow-100/70 font-semibold" id="mem2">
+    </div>
+    <div class="polaroid" style="--rotate: 3deg">
+     <div class="relative w-full aspect-square bg-white rounded flex items-center justify-center overflow-hidden cursor-pointer border-4 border-yellow-400 shadow-lg" onclick="this.querySelector('input').click()">
+      <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(this, 3)">
+      <img id="photo3" src="" class="absolute inset-0 w-full h-full object-cover hidden">
+      <span class="text-4xl" id="icon3">📷</span>
+     </div>
+     <input type="text" placeholder="Write a memory..." class="handwriting w-full mt-2 text-sm text-center bg-transparent border-b-2 border-yellow-400 outline-none text-white placeholder-yellow-100/70 font-semibold" id="mem3">
+    </div>
+   </div>
+   <button onclick="goToPage('page4')" class="bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-red-900 font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 active:scale-95 shadow-lg mb-8 text-lg drop-shadow">Open Letter 💌</button>
+  </div>
+
+  <!-- PAGE 4: Birthday Letter -->
+  <div id="page4" class="h-full flex flex-col items-center p-6 bg-gradient-to-br from-orange-400 via-red-500 to-yellow-500 overflow-auto hidden relative">
+   <div id="confettiContainer"></div>
+   <div class="absolute inset-0 opacity-10 pointer-events-none">
+    <div class="absolute top-10 left-10 text-6xl">🏁</div>
+    <div class="absolute top-32 right-16 text-5xl">⚡</div>
+    <div class="absolute bottom-32 left-20 text-4xl">💨</div>
+    <div class="absolute bottom-10 right-10 text-5xl">🏎️</div>
+   </div>
+   <div class="max-w-lg w-full mt-4 mb-8 relative z-10">
+    <div class="text-center mb-6">
+     <div class="text-6xl mb-3 pop-in">🏁</div>
+     <h2 class="text-4xl font-black text-white drop-shadow-lg pop-in uppercase">HAPPY BIRTHDAY! 🏁</h2>
+    </div>
+    <div class="bg-white/90 backdrop-blur rounded-3xl p-8 shadow-2xl border-4 border-yellow-400 letter-content">
+     <p class="handwriting text-lg text-gray-800 leading-relaxed font-semibold" style="animation-delay: 0.4s">Happy level up budakkkk!! 🥳🎂</p>
+     <p class="handwriting text-lg text-gray-700 leading-relaxed mt-4" style="animation-delay: 0.8s">Wishing you all the best for your life.. semoga sentiasa diberikan kesihatan yang baik, dipanjangkan umur, dikelilingi orang yang baik, sentiasa dalam lindungan Allah dan sentiasa dimurahkan rezeki selaluuuu 🫶🏼</p>
+     <p class="handwriting text-lg text-gray-700 leading-relaxed mt-4" style="animation-delay: 1.2s">Thank you for being such a good and wonderful person, thankyou for your patience, understanding, and for the effort you've always put into us… dan tak lupa juga, thankyou sebab always layan kerenah orang yang tah pape ni..</p>
+     <p class="handwriting text-lg text-gray-700 leading-relaxed mt-4" style="animation-delay: 1.6s">Sorry if orang tak faham awak, takde time awak perlukan, tak layan awak ke or layan ikut mood, asyik marah marah, banyak buat awak terasa or maybe kecik hati dengan perangai orang and so on.. i'm truly sorry for my bad behavior okay? 😶</p>
+     <p class="handwriting text-lg text-gray-700 leading-relaxed mt-4" style="animation-delay: 2s">If there's anything i do that may bother you, please just let me know tau so after that orang boleh improve myself 🙂‍↔️</p>
+     <p class="handwriting text-lg text-gray-700 leading-relaxed mt-4" style="animation-delay: 2.4s">Minta maaf tak dapat bagi kau macam macam, minta maaf juga kalau orang selalu susahkan kau, halalkan makan minum orang tauu.. kalau boleh halalkan orangnya sekali hehe jk 😬</p>
+     <p class="handwriting text-lg text-gray-700 leading-relaxed mt-4" style="animation-delay: 2.8s">Last but not least, please appreciate and love yourself too, orang sayang kau…. tapi sikit je.. sikit ni 🤏🏼</p>
+     <p class="handwriting text-xl font-bold text-pink-600 mt-6 text-center" style="animation-delay: 3.2s">K tu je happy birthday again fikrii ❤️</p>
+    </div>
+    <div class="text-center mt-6">
+     <button onclick="goToPage('page2')" class="text-yellow-100 hover:text-yellow-200 text-sm font-bold underline transition-colors drop-shadow-lg">← Back to car</button>
+    </div>
+   </div>
+  </div>
+
+  <script>
+    // Password check
+    function checkPassword() {
+      const input = document.getElementById('passwordInput');
+      const error = document.getElementById('errorMsg');
+      if (input.value === '120606') {
+        goToPage('page2');
+      } else {
+        error.classList.remove('hidden');
+        input.classList.add('shake');
+        setTimeout(() => input.classList.remove('shake'), 500);
+      }
+    }
+
+    // Car tap
+    let carTapped = false;
+    function tapCar() {
+      if (carTapped) return;
+      carTapped = true;
+      const car = document.getElementById('carContainer');
+      car.style.animation = 'none';
+      car.style.transition = 'transform 0.8s ease-in';
+      car.style.transform = 'translateX(300px) rotate(5deg)';
+      setTimeout(() => {
+        car.style.opacity = '0';
+        document.getElementById('envelopes').classList.remove('hidden');
+        document.getElementById('envelopes').style.animation = 'pop-in 0.5s ease-out';
+      }, 800);
+    }
+
+    // Photo upload
+    function uploadPhoto(input, index) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById('photo' + index);
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('icon' + index).classList.add('hidden');
+        localStorage.setItem('bdayPhoto' + index, e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Load saved photos
+    for (let i = 0; i < 4; i++) {
+      const saved = localStorage.getItem('bdayPhoto' + i);
+      if (saved) {
+        const img = document.getElementById('photo' + i);
+        img.src = saved;
+        img.classList.remove('hidden');
+        document.getElementById('icon' + i).classList.add('hidden');
+      }
+      const mem = localStorage.getItem('bdayMem' + i);
+      if (mem) document.getElementById('mem' + i).value = mem;
+    }
+
+    // Save memories on change
+    document.querySelectorAll('[id^="mem"]').forEach((el, i) => {
+      el.addEventListener('input', () => localStorage.setItem('bdayMem' + i, el.value));
+    });
+
+    // Page navigation
+    function goToPage(pageId) {
+      document.querySelectorAll('[id^="page"]').forEach(p => p.classList.add('hidden'));
+      document.getElementById(pageId).classList.remove('hidden');
+      if (pageId === 'page4') spawnConfetti();
+      if (pageId === 'page4') animateLetter();
+    }
+
+    // Confetti
+    function spawnConfetti() {
+      const container = document.getElementById('confettiContainer');
+      container.innerHTML = '';
+      const colors = ['#ef4444', '#f59e0b', '#10b981', '#6366f1', '#ec4899', '#8b5cf6'];
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = Math.random() * 2 + 's';
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        piece.style.width = (Math.random() * 8 + 6) + 'px';
+        piece.style.height = (Math.random() * 8 + 6) + 'px';
+        container.appendChild(piece);
+      }
+    }
+
+    // Letter animation
+    function animateLetter() {
+      const paragraphs = document.querySelectorAll('.letter-content p');
+      paragraphs.forEach((p, i) => {
+        p.style.animationDelay = (0.4 + i * 0.4) + 's';
+        p.style.animation = `typewriter 0.6s ease-out ${0.4 + i * 0.4}s forwards`;
+      });
+    }
+
+    lucide.createIcons();
+  </script>
+ </body>
+</html>
